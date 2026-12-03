@@ -1,0 +1,103 @@
+﻿@model EmployeeList.Models.Cmodel
+
+@{
+    ViewData["Title"] = "Edit Task";
+}
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">Edit Task</h2>
+
+    <div class="card shadow p-4">
+
+        <form asp-controller="Task"
+              asp-action="Edit"
+              asp-route-id="@Model.Id"
+              method="post"
+              enctype="multipart/form-data">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" asp-for="Id" />
+
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label">
+                    Title
+                </label>
+
+                <input asp-for="Title" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label">
+                    Description
+                </label>
+
+                <textarea asp-for="Description"
+                          class="form-control"
+                          rows="4"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="DeadLine" class="form-label">
+                    Deadline
+                </label>
+
+                <input asp-for="DeadLine"
+                       type="datetime-local"
+                       class="form-control"
+                       value="@Model.DeadLine.ToString("yyyy-MM-ddTHH:mm")" />
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">Current File</label>
+
+                @if (!string.IsNullOrEmpty(Model.FileUrl))
+                {
+                    <br />
+
+                    <a href="~/files/@Model.FileUrl"
+                       target="_blank"
+                       class="btn btn-outline-success btn-sm">
+                        View Current File
+                    </a>
+                }
+                else
+                {
+                    <p>No file uploaded.</p>
+                }
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Upload New File (Optional)
+                </label>
+
+                <input type="file"
+                       name="file"
+                       class="form-control" />
+
+            </div>
+
+            <div class="mt-4">
+
+                <button type="submit" class="btn btn-success">
+                    Save Changes
+                </button>
+
+                <a asp-controller="Task"
+                   asp-action="Index"
+                   class="btn btn-secondary">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

@@ -1,0 +1,48 @@
+﻿@model List<EmployeeList.Models.User>
+
+@{
+    ViewData["Title"] = "Select Employee";
+}
+
+<div class="container mt-4">
+
+    <h1>Select Employee</h1>
+
+    <form asp-controller="User"
+          asp-action="Create"
+          method="post">
+
+        @Html.AntiForgeryToken()
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Choose Employee Name
+            </label>
+
+            <select name="UserId" class="form-select" required>
+
+                <option value="">-- Select Employee --</option>
+
+                @foreach (var user in Model)
+                {
+                    <option value="@user.Id">
+                        @user.Name
+                    </option>
+                }
+
+            </select>
+
+        </div>
+
+        <div class="text-danger">
+            @Html.ValidationSummary()
+        </div>
+
+        <button type="submit" class="btn btn-success mt-2">
+            Continue
+        </button>
+
+    </form>
+
+</div>

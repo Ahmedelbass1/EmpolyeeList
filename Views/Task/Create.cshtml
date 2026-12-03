@@ -1,0 +1,83 @@
+﻿@model EmployeeList.Models.Cmodel
+
+@{
+    ViewData["Title"] = "Create Task";
+}
+
+<div class="container mt-4">
+
+    <h1>Create A New To-Do Task</h1>
+
+    <form asp-controller="Task"
+          asp-action="Create"
+          method="post"
+          enctype="multipart/form-data">
+
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" asp-for="UserId" />
+
+       
+
+        <div class="mb-3">
+
+            <label asp-for="Title" class="form-label">
+                Task Title
+            </label>
+
+            <input asp-for="Title"
+                   class="form-control"
+                   placeholder="Enter Task Title" />
+
+        </div>
+
+        <div class="mb-3">
+
+            <label asp-for="Description" class="form-label">
+                Description
+            </label>
+
+            <textarea asp-for="Description"
+                      class="form-control"
+                      rows="3"
+                      placeholder="Enter Description"></textarea>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label asp-for="DeadLine" class="form-label">
+                Deadline
+            </label>
+
+            <input asp-for="DeadLine"
+                   type="datetime-local"
+                   class="form-control" />
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Upload File
+            </label>
+
+            <input type="file"
+                   name="file"
+                   class="form-control" />
+
+        </div>
+
+        <button type="submit" class="btn btn-success mt-2">
+            Create Task
+        </button>
+
+        <a asp-controller="Task"
+           asp-action="Index"
+           class="btn btn-secondary mt-2">
+            Cancel
+        </a>
+
+    </form>
+
+</div>

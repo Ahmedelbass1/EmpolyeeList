@@ -1,0 +1,122 @@
+﻿@model EmployeeList.ViewModels.UserTasksVM
+
+@{
+    ViewData["Title"] = "ToDo List";
+}
+
+<div class="container mt-4">
+
+    <h1>
+        Welcome
+    </h1>
+
+    <p>Here is your To-Do List:-</p>
+
+    <div class="mb-3">
+
+        <a asp-controller="Task"
+           asp-action="Create"
+           asp-route-userId="@Model.User.Id"
+           class="btn btn-outline-info">
+            Create New
+        </a>
+
+    </div>
+
+    <table class="table table-striped">
+
+        <thead>
+
+            <tr>
+                <th>#</th>
+                <th>Title</th>
+                <th>Description</th>
+                <th>DeadLine</th>
+                <th>File</th>
+                <th>Actions</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            @{
+                int counter = 1;
+            }
+
+            @foreach (var item in Model.Tasks)
+            {
+                <tr>
+
+                    <td>
+                        <strong>@counter</strong>
+                    </td>
+
+                    <td>
+                        @item.Title
+                    </td>
+
+                    <td>
+                        @item.Description
+                    </td>
+
+                    <td>
+                        @item.DeadLine
+                    </td>
+
+                    <td>
+
+                        @if (!string.IsNullOrEmpty(item.FileUrl))
+                        {
+                            <a href="~/files/@item.FileUrl"
+                               class="btn btn-outline-success"
+                               download>
+                                Download
+                            </a>
+                        }
+                        else
+                        {
+                            <span>No File</span>
+                        }
+
+                    </td>
+
+                    <td>
+
+                        <a asp-controller="Task"
+                           asp-action="Edit"
+                           asp-route-id="@item.Id"
+                           class="btn btn-warning btn-sm">
+                            Edit
+                        </a>
+
+                        <form asp-controller="Task"
+                              asp-action="Delete"
+                              asp-route-id="@item.Id"
+                              method="post"
+                              style="display:inline;">
+
+                            @Html.AntiForgeryToken()
+
+                            <button type="submit"
+                                    class="btn btn-danger btn-sm"
+                                    onclick="return confirm('Are you sure you want to delete this task?')">
+
+                                Delete
+
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                counter++;
+            }
+
+        </tbody>
+
+    </table>
+
+</div>
